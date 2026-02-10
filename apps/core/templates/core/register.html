@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Year Wrapped{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-7">
+    <h1 class="text-2xl font-semibold text-white">Create account</h1>
+    <p class="mt-2 text-sm text-zinc-400">Start building fun, shareable monthly wraps from all your music apps.</p>
+
+    <form class="mt-6 space-y-4">
+        <div>
+            <label class="mb-1 block text-sm text-zinc-300">Display name</label>
+            <input type="text" placeholder="Music fan" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+            <label class="mb-1 block text-sm text-zinc-300">Email</label>
+            <input type="email" placeholder="you@example.com" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+            <label class="mb-1 block text-sm text-zinc-300">Password</label>
+            <input type="password" placeholder="Create a password" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+            <label class="mb-1 block text-sm text-zinc-300">Confirm password</label>
+            <input type="password" placeholder="Confirm password" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400">Create account</button>
+    </form>
+
+    <p class="mt-4 text-sm text-zinc-400">Already have an account? <a href="{% url 'login' %}" class="text-zinc-200 underline">Login</a></p>
+</section>
+{% endblock %}

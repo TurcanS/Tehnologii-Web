@@ -1,0 +1,73 @@
+{% extends "base.html" %} {% block title %}Settings | Year Wrapped{% endblock %}
+{% block content %}
+<section
+    class="mx-auto max-w-2xl rounded-2xl border border-zinc-800 bg-zinc-900 p-7"
+>
+    <h1 class="text-2xl font-semibold text-white">Settings</h1>
+    <p class="mt-2 text-sm text-zinc-400">
+        Simple preferences for your cross-platform wrapped experience.
+    </p>
+
+    <div class="mt-6 space-y-4">
+        <label
+            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
+        >
+            Monthly concept notifications
+            <input
+                type="checkbox"
+                checked
+                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
+            />
+        </label>
+        <label
+            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
+        >
+            Make profile shareable
+            <input
+                type="checkbox"
+                checked
+                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
+            />
+        </label>
+        <label
+            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
+        >
+            Weekly recap email
+            <input
+                type="checkbox"
+                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
+            />
+        </label>
+        <label
+            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
+        >
+            Surprise monthly concept mode
+            <input
+                type="checkbox"
+                checked
+                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
+            />
+        </label>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div>
+            <label class="mb-1 block text-sm text-zinc-300"
+                >Default platform</label
+            >
+            <select
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white"
+            >
+                <option>Spotify</option>
+                <option>Apple Music</option>
+                <option>SoundCloud</option>
+            </select>
+        </div>
+
+    <button
+        class="mt-6 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400"
+    >
+        Save preferences
+    </button>
+</section>
+{% endblock %}
