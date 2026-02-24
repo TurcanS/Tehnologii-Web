@@ -1,73 +1,66 @@
-{% extends "base.html" %} {% block title %}Settings | Year Wrapped{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Settings | Year Wrapped{% endblock %}
+
 {% block content %}
-<section
-    class="mx-auto max-w-2xl rounded-2xl border border-zinc-800 bg-zinc-900 p-7"
->
-    <h1 class="text-2xl font-semibold text-white">Settings</h1>
-    <p class="mt-2 text-sm text-zinc-400">
-        Simple preferences for your cross-platform wrapped experience.
+<section class="mx-auto max-w-5xl poster-panel px-6 py-6 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <p class="poster-eyebrow text-[var(--muted)]">Experience controls</p>
+            <h1 class="poster-heading mt-2 text-6xl text-ink md:text-7xl">SETTINGS LAB</h1>
+        </div>
+        {% include "core/components/badge.html" with text="Profile: Alex / Creator" %}
+    </div>
+    <p class="mt-3 max-w-3xl text-[var(--muted)]">
+        Tune notifications, sharing, and default output behavior for your wrapped
+        studio. Changes here only affect your personal UI experience.
     </p>
 
-    <div class="mt-6 space-y-4">
-        <label
-            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
-        >
-            Monthly concept notifications
-            <input
-                type="checkbox"
-                checked
-                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
-            />
-        </label>
-        <label
-            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
-        >
-            Make profile shareable
-            <input
-                type="checkbox"
-                checked
-                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
-            />
-        </label>
-        <label
-            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
-        >
-            Weekly recap email
-            <input
-                type="checkbox"
-                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
-            />
-        </label>
-        <label
-            class="flex items-center justify-between rounded-lg bg-zinc-800 p-4 text-sm text-zinc-200"
-        >
-            Surprise monthly concept mode
-            <input
-                type="checkbox"
-                checked
-                class="h-4 w-4 rounded border-zinc-600 bg-zinc-900"
-            />
-        </label>
-    </div>
-
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-            <label class="mb-1 block text-sm text-zinc-300"
-                >Default platform</label
-            >
-            <select
-                class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white"
-            >
-                <option>Spotify</option>
-                <option>Apple Music</option>
-                <option>SoundCloud</option>
-            </select>
+            <h2 class="poster-heading text-4xl text-ink md:text-5xl">TOGGLES</h2>
+            <div class="mt-3 space-y-3">
+                {% include "core/components/toggle_item.html" with title="Monthly concept alerts" description="Get notified when a new art direction drops." checked=1 %}
+                {% include "core/components/toggle_item.html" with title="Public profile" description="Allow others to view your yearly recap page." checked=1 %}
+                {% include "core/components/toggle_item.html" with title="Weekly recap digest" description="Receive short trend summaries every Monday." %}
+                {% include "core/components/toggle_item.html" with title="Experimental concept mode" description="Opt into prototype visuals before public release." checked=1 %}
+            </div>
         </div>
 
-    <button
-        class="mt-6 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400"
-    >
-        Save preferences
-    </button>
+        <aside>
+            <h2 class="poster-heading text-4xl text-ink md:text-5xl">DEFAULTS</h2>
+            <div class="mt-3 space-y-4">
+                <div class="kpi-card px-4 py-4">
+                    <label class="mb-1.5 block text-sm font-bold uppercase tracking-[0.06em]">Primary platform</label>
+                    <select class="poster-select">
+                        <option>Spotify</option>
+                        <option>Apple Music</option>
+                        <option>SoundCloud</option>
+                    </select>
+                </div>
+                <div class="kpi-card px-4 py-4">
+                    <label class="mb-1.5 block text-sm font-bold uppercase tracking-[0.06em]">Default share format</label>
+                    <select class="poster-select">
+                        <option>Story Card (9:16)</option>
+                        <option>Square Post (1:1)</option>
+                        <option>Profile Link Page</option>
+                    </select>
+                </div>
+                <div class="kpi-card px-4 py-4">
+                    <label class="mb-1.5 block text-sm font-bold uppercase tracking-[0.06em]">Typography intensity</label>
+                    <select class="poster-select">
+                        <option>Bold Headlines</option>
+                        <option>Balanced</option>
+                        <option>Minimal</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="mt-7 flex flex-wrap gap-3">
+        {% include "core/components/button.html" with label="Save Preferences" variant="primary" classes="rounded-lg px-5 py-2.5 text-sm uppercase tracking-[0.08em]" %}
+        {% include "core/components/button.html" with label="Reset Defaults" variant="ghost" classes="rounded-lg px-5 py-2.5 text-sm uppercase tracking-[0.08em]" %}
+    </div>
 </section>
 {% endblock %}

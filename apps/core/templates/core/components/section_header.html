@@ -1,0 +1,6 @@
+<div class="mb-4 flex flex-wrap items-end justify-between gap-3 {{ classes|default:'' }}">
+    <h2 class="poster-heading text-5xl text-ink md:text-6xl">{{ title }}</h2>
+    {% if badge_text %}
+        {% include "core/components/badge.html" with text=badge_text tone=badge_tone %}
+    {% endif %}
+</div>

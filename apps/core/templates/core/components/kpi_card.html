@@ -1,0 +1,7 @@
+<article class="kpi-card {{ classes|default:'' }}">
+    <p class="poster-eyebrow text-[var(--muted)]">{{ label }}</p>
+    <p class="{{ value_classes|default:'mt-1 text-2xl font-bold uppercase' }}">{{ value }}</p>
+    {% if hint %}
+        <p class="mt-1 text-xs text-[var(--muted)]">{{ hint }}</p>
+    {% endif %}
+</article>

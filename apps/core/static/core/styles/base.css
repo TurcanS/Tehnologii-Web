@@ -1,0 +1,23 @@
+body {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.poster-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.poster-heading {
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.03em;
+    line-height: 0.92;
+}
+
+.clipboard-helper {
+    position: fixed;
+    left: -9999px;
+}

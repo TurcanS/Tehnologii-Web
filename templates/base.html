@@ -1,68 +1,110 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{% block title %}Year Wrapped{% endblock %}</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-    </head>
-    <body
-        class="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-emerald-400 selection:text-black"
-    >
-        <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-            <div
-                class="absolute -left-24 top-0 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"
-            ></div>
-            <div
-                class="absolute right-0 top-24 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"
-            ></div>
-        </div>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Year Wrapped{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    />
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ["Bebas Neue", "sans-serif"],
+                        sans: ["Space Grotesk", "system-ui", "sans-serif"],
+                    },
+                    colors: {
+                        paper: "#050814",
+                        ink: "#e9f1ff",
+                    },
+                    boxShadow: {
+                        brutal: "6px 6px 0 0 #24344f",
+                        "brutal-sm": "4px 4px 0 0 #24344f",
+                    },
+                },
+            },
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'core/styles/tokens.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/styles/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/styles/components.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/styles/layout.css' %}" />
+</head>
+<body class="min-h-screen antialiased selection:bg-[var(--acid)] selection:text-[#0a111f]">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="bg-layer-gradient absolute inset-0 opacity-20"></div>
+        <div class="bg-layer-grid absolute inset-0 opacity-[0.08]"></div>
+        <div
+            class="ambient-shape-a absolute -left-16 top-24 h-56 w-56 rotate-12 border-2 border-[var(--line)] bg-[var(--acid)]"
+        ></div>
+        <div
+            class="ambient-shape-b absolute -right-20 bottom-24 h-60 w-60 -rotate-12 border-2 border-[var(--line)] bg-[var(--sky)]"
+        ></div>
+    </div>
 
-        <header class="border-b border-zinc-800 bg-zinc-900/85 backdrop-blur">
-            <div
-                class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4"
-            >
-                <a href="{% url 'home' %}" class="block">
-                    <p class=""></p>
-                    <p class=""></p>
+    <header
+        class="poster-header sticky top-0 z-40 border-b-2 border-[var(--line)] backdrop-blur"
+    >
+        <div class="mx-auto max-w-6xl px-4 py-4">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <a href="{% url 'home' %}" class="group block">
+                    <p
+                        class="poster-heading text-4xl leading-none tracking-[0.04em] text-ink md:text-5xl"
+                    >
+                        Year Wrapped
+                    </p>
+                    <p
+                        class="text-[0.64rem] uppercase tracking-[0.28em] text-[var(--muted)]"
+                    >
+                        Music Poster Lab
+                    </p>
                 </a>
-                <nav class="flex flex-wrap gap-2 text-sm">
+                <nav class="flex flex-wrap items-center gap-2">
                     <a
                         href="{% url 'home' %}"
-                        class="rounded-full px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                        class="nav-pill {% if request.resolver_match.url_name == 'home' %}nav-pill-active{% endif %}"
                         >Front</a
                     >
                     <a
+                        href="{% url 'usage' %}"
+                        class="nav-pill {% if request.resolver_match.url_name == 'usage' %}nav-pill-active{% endif %}"
+                        >Usage</a
+                    >
+                    <a
+                        href="{% url 'links' %}"
+                        class="nav-pill {% if request.resolver_match.url_name == 'links' %}nav-pill-active{% endif %}"
+                        >Links</a
+                    >
+                    <a
+                        href="{% url 'settings' %}"
+                        class="nav-pill {% if request.resolver_match.url_name == 'settings' %}nav-pill-active{% endif %}"
+                        >Settings</a
+                    >
+                    <a
                         href="{% url 'login' %}"
-                        class="rounded-full px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                        class="nav-pill {% if request.resolver_match.url_name == 'login' %}nav-pill-active{% endif %}"
                         >Login</a
                     >
                     <a
                         href="{% url 'register' %}"
-                        class="rounded-full px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                        class="nav-pill {% if request.resolver_match.url_name == 'register' %}nav-pill-active{% endif %}"
                         >Register</a
-                    >
-                    <a
-                        href="{% url 'usage' %}"
-                        class="rounded-full px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white"
-                        >Usage</a
-                    >
-                    <a
-                        href="{% url 'settings' %}"
-                        class="rounded-full px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white"
-                        >Settings</a
-                    >
-                    <a
-                        href="{% url 'links' %}"
-                        class="rounded-full px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white"
-                        >Links</a
                     >
                 </nav>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <main class="mx-auto max-w-6xl px-4 py-8">
-            {% block content %}{% endblock %}
-        </main>
-    </body>
+    <main class="mx-auto max-w-6xl px-4 pb-14 pt-8 md:pt-10">
+        {% block content %}{% endblock %}
+    </main>
+</body>
 </html>

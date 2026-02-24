@@ -3,30 +3,85 @@
 {% block title %}Register | Year Wrapped{% endblock %}
 
 {% block content %}
-<section class="mx-auto max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-7">
-    <h1 class="text-2xl font-semibold text-white">Create account</h1>
-    <p class="mt-2 text-sm text-zinc-400">Start building fun, shareable monthly wraps from all your music apps.</p>
+{% url 'login' as login_url %}
 
-    <form class="mt-6 space-y-4">
-        <div>
-            <label class="mb-1 block text-sm text-zinc-300">Display name</label>
-            <input type="text" placeholder="Music fan" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
-        </div>
-        <div>
-            <label class="mb-1 block text-sm text-zinc-300">Email</label>
-            <input type="email" placeholder="you@example.com" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
-        </div>
-        <div>
-            <label class="mb-1 block text-sm text-zinc-300">Password</label>
-            <input type="password" placeholder="Create a password" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
-        </div>
-        <div>
-            <label class="mb-1 block text-sm text-zinc-300">Confirm password</label>
-            <input type="password" placeholder="Confirm password" class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400" />
-        </div>
-        <button type="submit" class="w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400">Create account</button>
-    </form>
+<section class="mx-auto grid max-w-5xl gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+    <article class="poster-panel px-6 py-7 md:px-8">
+        <p class="poster-eyebrow text-[var(--muted)]">New creator intake</p>
+        <h1 class="poster-heading mt-3 text-6xl text-ink md:text-7xl">CREATE ACCOUNT</h1>
+        <p class="mt-3 max-w-lg text-[var(--muted)]">
+            Build your recap identity in under a minute and unlock monthly design
+            drops across all connected music platforms.
+        </p>
 
-    <p class="mt-4 text-sm text-zinc-400">Already have an account? <a href="{% url 'login' %}" class="text-zinc-200 underline">Login</a></p>
+        <form class="mt-6 space-y-4">
+            <div>
+                <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
+                    Display name
+                </label>
+                <input type="text" placeholder="Music fan" class="poster-input" autocomplete="nickname" />
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
+                        Email
+                    </label>
+                    <input type="email" placeholder="you@example.com" class="poster-input" autocomplete="email" />
+                </div>
+                <div>
+                    <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
+                        Invite code
+                    </label>
+                    <input type="text" placeholder="Optional" class="poster-input" />
+                </div>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        placeholder="Create password"
+                        class="poster-input"
+                        autocomplete="new-password"
+                    />
+                </div>
+                <div>
+                    <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
+                        Confirm
+                    </label>
+                    <input
+                        type="password"
+                        placeholder="Repeat password"
+                        class="poster-input"
+                        autocomplete="new-password"
+                    />
+                </div>
+            </div>
+
+            <label class="inline-flex items-start gap-2 text-sm text-[var(--muted)]">
+                <input type="checkbox" class="mt-1 h-4 w-4 border-2 border-[var(--line)]" />
+                Send me concept drop alerts and release notes.
+            </label>
+
+            {% include "core/components/button.html" with type="submit" label="Launch My Studio" variant="primary" classes="w-full rounded-lg px-4 py-2.5 text-sm uppercase tracking-[0.08em]" %}
+        </form>
+
+        <p class="mt-5 text-sm text-[var(--muted)]">
+            Already have an account?
+            <a href="{{ login_url }}" class="font-semibold text-ink underline decoration-2 underline-offset-4">Login now</a>
+        </p>
+    </article>
+
+    <aside class="poster-panel px-6 py-7">
+        <p class="poster-eyebrow text-[var(--muted)]">Why creators switch</p>
+        <h2 class="poster-heading mt-3 text-5xl text-ink md:text-6xl">FAST + DIFFERENT</h2>
+        <div class="mt-5 space-y-3">
+            {% include "core/components/kpi_card.html" with label="Setup time" value="~30 seconds" classes="px-4 py-3" value_classes="mt-1 text-xl font-bold uppercase" %}
+            {% include "core/components/kpi_card.html" with label="Concept library" value="12 rotating styles" classes="px-4 py-3" value_classes="mt-1 text-xl font-bold uppercase" %}
+            {% include "core/components/kpi_card.html" with label="Export variants" value="Story + Square + Link" classes="px-4 py-3" value_classes="mt-1 text-xl font-bold uppercase" %}
+        </div>
+    </aside>
 </section>
 {% endblock %}

@@ -1,0 +1,5 @@
+<article class="{% if dark %}poster-panel-dark{% else %}poster-panel{% endif %} px-4 py-4 {{ classes|default:'' }}">
+    <p class="poster-eyebrow {% if dark %}text-[var(--acid)]{% else %}text-[var(--muted)]{% endif %}">{{ title }}</p>
+    <p class="mt-1 text-sm {% if dark %}text-[#cbdcf9]{% else %}text-[var(--muted)]{% endif %}">{{ description }}</p>
+    {% include "core/components/button.html" with label=button_label variant=button_variant classes="mt-4 w-full rounded-lg px-3 py-2 text-xs uppercase tracking-[0.08em]" %}
+</article>
