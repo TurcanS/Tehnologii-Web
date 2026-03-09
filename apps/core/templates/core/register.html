@@ -14,25 +14,46 @@
             drops across all connected music platforms.
         </p>
 
-        <form class="mt-6 space-y-4">
+        {% if error %}
+        <p class="mt-4 rounded border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-400">
+            {{ error }}
+        </p>
+        {% endif %}
+
+        <form method="post" action="{% url 'register' %}" class="mt-6 space-y-4">
+            {% csrf_token %}
             <div>
                 <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
                     Display name
                 </label>
-                <input type="text" placeholder="Music fan" class="poster-input" autocomplete="nickname" />
+                <input
+                    type="text"
+                    name="display_name"
+                    placeholder="Music fan"
+                    class="poster-input"
+                    autocomplete="nickname"
+                    value="{{ request.POST.display_name }}"
+                />
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
                         Email
                     </label>
-                    <input type="email" placeholder="you@example.com" class="poster-input" autocomplete="email" />
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        class="poster-input"
+                        autocomplete="email"
+                        value="{{ request.POST.email }}"
+                    />
                 </div>
                 <div>
                     <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
                         Invite code
                     </label>
-                    <input type="text" placeholder="Optional" class="poster-input" />
+                    <input type="text" name="invite_code" placeholder="Optional" class="poster-input" />
                 </div>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
@@ -42,6 +63,7 @@
                     </label>
                     <input
                         type="password"
+                        name="password1"
                         placeholder="Create password"
                         class="poster-input"
                         autocomplete="new-password"
@@ -53,6 +75,7 @@
                     </label>
                     <input
                         type="password"
+                        name="password2"
                         placeholder="Repeat password"
                         class="poster-input"
                         autocomplete="new-password"
@@ -61,7 +84,7 @@
             </div>
 
             <label class="inline-flex items-start gap-2 text-sm text-[var(--muted)]">
-                <input type="checkbox" class="mt-1 h-4 w-4 border-2 border-[var(--line)]" />
+                <input type="checkbox" name="newsletter" class="mt-1 h-4 w-4 border-2 border-[var(--line)]" />
                 Send me concept drop alerts and release notes.
             </label>
 

@@ -21,7 +21,51 @@
     </p>
 
     <div class="mt-6 grid gap-4 md:grid-cols-3">
-        {% include "core/components/connect_card.html" with dark=1 title="Spotify" description="Primary source connected" button_label="Re-sync account" button_variant="primary" %}
+
+        {# ── Spotify card (dynamic, per-user) ── #}
+        {% url 'spotify_connect' as spotify_url %}
+        <article class="poster-panel-dark px-4 py-4">
+            <div class="flex items-start justify-between gap-2">
+                <p class="poster-eyebrow text-[var(--acid)]">Spotify</p>
+                {% if spotify.connected %}
+                <span class="route-badge" style="color:var(--success);border-color:var(--success);">Connected</span>
+                {% else %}
+                <span class="route-badge text-[var(--muted)]">Offline</span>
+                {% endif %}
+            </div>
+
+            {% if spotify.connected %}
+            <p class="mt-1 text-sm text-[#cbdcf9]">
+                <span class="font-bold text-[var(--acid)]">{{ spotify.spotify_username }}</span> · Primary source active
+            </p>
+            <p class="mt-1 text-xs text-[var(--muted)]">Connected {{ spotify.connected_at|date:"N j, Y" }}</p>
+            <form method="post" action="{{ spotify_url }}" class="mt-4">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="disconnect" />
+                <button type="submit" class="poster-button poster-button-ghost w-full rounded-lg px-3 py-2 text-xs uppercase tracking-[0.08em]">
+                    Disconnect
+                </button>
+            </form>
+
+            {% else %}
+            <p class="mt-1 text-sm text-[#cbdcf9]">Primary source offline — connect to enable poster sync.</p>
+            <form method="post" action="{{ spotify_url }}" class="mt-4 space-y-2">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="connect" />
+                <input
+                    type="text"
+                    name="spotify_username"
+                    placeholder="Your Spotify username"
+                    class="poster-input text-xs"
+                />
+                <button type="submit" class="poster-button poster-button-primary w-full rounded-lg px-3 py-2 text-xs uppercase tracking-[0.08em]">
+                    Connect Spotify
+                </button>
+            </form>
+            {% endif %}
+        </article>
+
+        {# ── Apple Music & SoundCloud (static for now) ── #}
         {% include "core/components/connect_card.html" with title="Apple Music" description="Optional source offline" button_label="Connect source" button_variant="secondary" %}
         {% include "core/components/connect_card.html" with title="SoundCloud" description="Optional source offline" button_label="Connect source" button_variant="secondary" %}
     </div>

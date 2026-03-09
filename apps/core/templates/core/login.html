@@ -15,16 +15,25 @@
             publish new recap cards.
         </p>
 
-        <form class="mt-6 space-y-4">
+        {% if error %}
+        <p class="mt-4 rounded border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-400">
+            {{ error }}
+        </p>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" class="mt-6 space-y-4">
+            {% csrf_token %}
             <div>
                 <label class="mb-1.5 block text-sm font-semibold uppercase tracking-[0.06em] text-ink">
                     Email
                 </label>
                 <input
                     type="email"
+                    name="email"
                     placeholder="you@example.com"
                     class="poster-input"
                     autocomplete="email"
+                    value="{{ request.POST.email }}"
                 />
             </div>
             <div>
@@ -33,6 +42,7 @@
                 </label>
                 <input
                     type="password"
+                    name="password"
                     placeholder="Enter your password"
                     class="poster-input"
                     autocomplete="current-password"
