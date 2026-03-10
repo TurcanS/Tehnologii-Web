@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% block title %}Recap | Year Wrapped{% endblock %}
+{% block content %}
+
+{% if not spotify.connected %}
+<section class="poster-panel px-6 py-10 md:px-8 text-center">
+    <p class="poster-eyebrow text-[var(--muted)]">No source connected</p>
+    <h1 class="poster-heading mt-3 text-6xl text-ink md:text-7xl">YOUR RECAP AWAITS</h1>
+    <p class="mt-4 mx-auto max-w-xl text-[var(--muted)]">
+        Connect your Spotify account on the Links page to unlock your
+        personalized listening recap with stats, top artists, genre maps, and more.
+    </p>
+    <a href="{% url 'links' %}"
+       class="poster-button poster-button-primary mt-6 inline-block rounded-lg px-5 py-2.5 text-sm uppercase tracking-[0.08em]">
+        Connect on Links page
+    </a>
+</section>
+
+{% else %}
+
+{% if error %}
+<div class="poster-panel-dark mb-7 flex items-center gap-3 px-5 py-4">
+    <span class="route-badge bg-[var(--punch)] text-[#fff8f2]">Error</span>
+    <p class="text-sm text-[var(--muted)]">{{ error }}</p>
+    <form method="post" action="{% url 'recap_refresh' %}" class="ml-auto">
+        {% csrf_token %}
+        <button type="submit"
+                class="poster-button poster-button-ghost rounded-lg px-3 py-1.5 text-xs uppercase tracking-[0.08em]">
+            Retry
+        </button>
+    </form>
+</div>
+{% endif %}
+
+{% if data %}
+
+{# ── Hero: Obscurity + Quick Stats ───────────────────────────── #}
+<section class="poster-panel px-6 py-6 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <p class="poster-eyebrow text-[var(--muted)]">Your listening fingerprint</p>
+            <h1 class="poster-heading mt-2 text-6xl text-ink md:text-7xl">RECAP</h1>
+        </div>
+        <div class="flex items-center gap-3">
+            {% if fetched_at %}
+            <span class="text-xs text-[var(--muted)]">Updated {{ fetched_at|timesince }} ago</span>
+            {% endif %}
+            <form method="post" action="{% url 'recap_refresh' %}">
+                {% csrf_token %}
+                <button type="submit"
+                        class="poster-button poster-button-ghost rounded-lg px-3 py-2 text-xs uppercase tracking-[0.08em]">
+                    Refresh
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-6 grid items-center gap-6 md:grid-cols-[auto_1fr]">
+        <div class="flex flex-col items-center">
+            <svg viewBox="0 0 220 220" class="h-40 w-40 md:h-48 md:w-48">
+                <circle cx="110" cy="110" r="100" fill="none"
+                        stroke="var(--line)" stroke-width="12" />
+                <circle cx="110" cy="110" r="100" fill="none"
+                        stroke="var(--acid)" stroke-width="12"
+                        stroke-dasharray="628" stroke-dashoffset="{{ gauge_offset }}"
+                        stroke-linecap="round" transform="rotate(-90 110 110)"
+                        style="transition: stroke-dashoffset 1s ease" />
+                <text x="110" y="100" text-anchor="middle" fill="var(--ink)"
+                      font-family="Bebas Neue, sans-serif" font-size="56"
+                      letter-spacing="0.04em">{{ data.obscurity_score }}</text>
+                <text x="110" y="128" text-anchor="middle" fill="var(--muted)"
+                      font-family="Space Grotesk, sans-serif" font-size="12"
+                      letter-spacing="0.1em">OBSCURITY</text>
+            </svg>
+            <span class="route-badge mt-2 bg-[var(--acid)] text-[#0a111f]">
+                {{ data.obscurity_label }}
+            </span>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {% include "core/components/kpi_card.html" with label="Deep cuts" value=data.deep_cut_count hint="Tracks under 30 popularity" classes="px-4 py-4" %}
+            {% include "core/components/kpi_card.html" with label="Album spread" value=data.album_diversity hint="Unique albums in top tracks" classes="px-4 py-4" %}
+            {% include "core/components/kpi_card.html" with label="Recent artists" value=data.recent_artist_count hint="Unique artists recently" classes="px-4 py-4" %}
+            {% include "core/components/kpi_card.html" with label="Tracks analyzed" value=data.total_tracks_analyzed hint="Top tracks data pool" classes="px-4 py-4" %}
+        </div>
+    </div>
+</section>
+
+{# ── Top Artists ─────────────────────────────────────────────── #}
+<section class="mt-7 poster-panel px-6 py-6 md:px-8">
+    {% include "core/components/section_header.html" with title="TOP ARTISTS" badge_text="Short term" badge_tone="accent" %}
+    <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
+        {% for artist in data.top_artists|slice:":5" %}
+        <article class="poster-panel-dark overflow-hidden">
+            {% if artist.image %}
+            <img src="{{ artist.image }}" alt="{{ artist.name }}"
+                 class="aspect-square w-full object-cover" loading="lazy" />
+            {% else %}
+            <div class="aspect-square w-full bg-[#0a1426] flex items-center justify-center">
+                <span class="poster-heading text-5xl text-[var(--line)]">{{ artist.rank }}</span>
+            </div>
+            {% endif %}
+            <div class="px-3 py-3">
+                <p class="text-xs font-bold text-[var(--acid)]">#{{ artist.rank }}</p>
+                <p class="mt-0.5 text-sm font-bold truncate">{{ artist.name }}</p>
+                {% if artist.genres %}
+                <p class="mt-1 text-xs text-[var(--muted)] truncate">{{ artist.genres|join:", " }}</p>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% with remaining=data.top_artists|slice:"5:" %}
+    {% if remaining %}
+    <div class="mt-4 grid gap-2 grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
+        {% for artist in remaining %}
+        <div class="poster-metric-row">
+            <span class="font-bold text-[var(--acid)] mr-2">#{{ artist.rank }}</span>
+            <span class="truncate flex-1">{{ artist.name }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+</section>
+
+{# ── Top Tracks ──────────────────────────────────────────────── #}
+<section class="mt-7 poster-panel px-6 py-6 md:px-8">
+    {% include "core/components/section_header.html" with title="TOP TRACKS" badge_text="Short term" badge_tone="sky" %}
+    <div class="space-y-2">
+        {% for track in data.top_tracks %}
+        <article class="poster-metric-row gap-3">
+            {% if track.image %}
+            <img src="{{ track.image }}" alt="{{ track.album }}"
+                 class="h-10 w-10 flex-shrink-0 border-2 border-[var(--line)] object-cover"
+                 loading="lazy" />
+            {% endif %}
+            <span class="font-bold text-[var(--sky)] w-6 flex-shrink-0 text-right">{{ track.rank }}</span>
+            <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-bold normal-case tracking-normal">{{ track.name }}</p>
+                <p class="truncate text-xs text-[var(--muted)] normal-case tracking-normal">{{ track.artist }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+{# ── Genre Map + Listening Clock ─────────────────────────────── #}
+<div class="mt-7 grid gap-7 lg:grid-cols-2">
+
+    <section class="poster-panel px-6 py-6 md:px-8">
+        {% include "core/components/section_header.html" with title="GENRE MAP" badge_text="Taste DNA" badge_tone="hot" %}
+        <div class="flex flex-wrap gap-2">
+            {% for genre in data.top_genres %}
+            <span class="poster-chip rounded-full px-3 py-1.5">
+                {{ genre.name }}
+                <span class="ml-1 text-[var(--acid)]">&times;{{ genre.count }}</span>
+            </span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="poster-panel px-6 py-6 md:px-8">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <h2 class="poster-heading text-5xl text-ink md:text-6xl">LISTENING CLOCK</h2>
+            <span class="route-badge">Peak {{ data.listening_clock.peak_label }}</span>
+        </div>
+        <div class="flex items-end gap-px h-28 mt-2">
+            {% for count in data.listening_clock.hours %}
+            <div class="flex-1 flex flex-col items-stretch justify-end h-full">
+                <div class="w-full rounded-t-sm {% if forloop.counter0 == data.listening_clock.peak_hour %}bg-[var(--acid)]{% else %}bg-[var(--sky)] opacity-60{% endif %}"
+                     style="height: {% widthratio count data.listening_clock.max_count 100 %}%;{% if count %} min-height: 2px{% endif %}">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="flex justify-between mt-1.5 text-[0.6rem] text-[var(--muted)] uppercase tracking-wider">
+            <span>12a</span><span>6a</span><span>12p</span><span>6p</span>
+        </div>
+        <p class="mt-4 text-xs text-[var(--muted)]">
+            Peak day: <strong class="text-ink">{{ data.listening_clock.peak_day }}</strong>
+        </p>
+    </section>
+
+</div>
+
+{# ── Loyalty + Decades ───────────────────────────────────────── #}
+<div class="mt-7 grid gap-7 lg:grid-cols-2">
+
+    <section class="poster-panel px-6 py-6 md:px-8">
+        {% include "core/components/section_header.html" with title="LOYALTY CHECK" badge_text="Long vs short" badge_tone="accent" %}
+        <div class="flex items-center gap-4 mb-4">
+            <span class="poster-heading text-5xl text-[var(--acid)]">{{ data.loyalty.pct }}%</span>
+            <p class="text-sm text-[var(--muted)]">
+                of your current top artists have been in your long-term rotation.
+            </p>
+        </div>
+        {% if data.loyalty.loyal_names %}
+        <div>
+            <p class="poster-eyebrow text-[var(--acid)] mb-2">Loyal rotations</p>
+            <div class="flex flex-wrap gap-1.5">
+                {% for name in data.loyalty.loyal_names %}
+                <span class="poster-chip rounded-full px-2.5 py-1">{{ name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% if data.loyalty.new_names %}
+        <div class="mt-3">
+            <p class="poster-eyebrow text-[var(--sky)] mb-2">New discoveries</p>
+            <div class="flex flex-wrap gap-1.5">
+                {% for name in data.loyalty.new_names %}
+                <span class="poster-chip rounded-full px-2.5 py-1">{{ name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="poster-panel px-6 py-6 md:px-8">
+        {% include "core/components/section_header.html" with title="YEAR MIX" badge_text="Release eras" %}
+        <div class="space-y-3 mt-2">
+            {% for d in data.decades %}
+            <div>
+                <div class="flex justify-between text-xs uppercase tracking-wider mb-1">
+                    <span class="font-bold">{{ d.decade }}</span>
+                    <span class="text-[var(--muted)]">{{ d.pct }}%</span>
+                </div>
+                <div class="h-3 w-full bg-[#0a1426] border-2 border-[var(--line)]">
+                    <div class="h-full bg-[var(--punch)]" style="width: {{ d.pct }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+{% else %}
+<section class="poster-panel px-6 py-8 md:px-8 text-center">
+    <p class="poster-eyebrow text-[var(--muted)]">No data yet</p>
+    <h1 class="poster-heading mt-3 text-6xl text-ink md:text-7xl">RECAP</h1>
+    <p class="mt-4 mx-auto max-w-xl text-[var(--muted)]">
+        Your Spotify is connected but we couldn't load your data yet. Hit refresh to try again.
+    </p>
+    <form method="post" action="{% url 'recap_refresh' %}" class="mt-5">
+        {% csrf_token %}
+        <button type="submit"
+                class="poster-button poster-button-primary rounded-lg px-5 py-2.5 text-sm uppercase tracking-[0.08em]">
+            Fetch my recap
+        </button>
+    </form>
+</section>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}
