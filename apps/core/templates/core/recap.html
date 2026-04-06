@@ -2,7 +2,7 @@
 {% block title %}Recap | Year Wrapped{% endblock %}
 {% block content %}
 
-{% if not spotify.connected %}
+{% if not is_public and not spotify.connected %}
 <section class="poster-panel px-6 py-10 md:px-8 text-center">
     <p class="poster-eyebrow text-[var(--muted)]">No source connected</p>
     <h1 class="poster-heading mt-3 text-6xl text-ink md:text-7xl">YOUR RECAP AWAITS</h1>
@@ -18,7 +18,7 @@
 
 {% else %}
 
-{% if error %}
+{% if error and not is_public %}
 <div class="poster-panel-dark mb-7 flex items-center gap-3 px-5 py-4">
     <span class="route-badge bg-[var(--punch)] text-[#fff8f2]">Error</span>
     <p class="text-sm text-[var(--muted)]">{{ error }}</p>
@@ -38,13 +38,18 @@
 <section class="poster-panel px-6 py-6 md:px-8">
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
+            {% if is_public %}
+            <p class="poster-eyebrow text-[var(--muted)]">{{ owner_name }}'s listening fingerprint</p>
+            {% else %}
             <p class="poster-eyebrow text-[var(--muted)]">Your listening fingerprint</p>
+            {% endif %}
             <h1 class="poster-heading mt-2 text-6xl text-ink md:text-7xl">RECAP</h1>
         </div>
         <div class="flex items-center gap-3">
             {% if fetched_at %}
             <span class="text-xs text-[var(--muted)]">Updated {{ fetched_at|timesince }} ago</span>
             {% endif %}
+            {% if not is_public %}
             <form method="post" action="{% url 'recap_refresh' %}">
                 {% csrf_token %}
                 <button type="submit"
@@ -52,6 +57,7 @@
                     Refresh
                 </button>
             </form>
+            {% endif %}
         </div>
     </div>
 
@@ -241,6 +247,11 @@
 <section class="poster-panel px-6 py-8 md:px-8 text-center">
     <p class="poster-eyebrow text-[var(--muted)]">No data yet</p>
     <h1 class="poster-heading mt-3 text-6xl text-ink md:text-7xl">RECAP</h1>
+    {% if is_public %}
+    <p class="mt-4 mx-auto max-w-xl text-[var(--muted)]">
+        {{ owner_name }} hasn't generated their recap yet. Check back soon.
+    </p>
+    {% else %}
     <p class="mt-4 mx-auto max-w-xl text-[var(--muted)]">
         Your Spotify is connected but we couldn't load your data yet. Hit refresh to try again.
     </p>
@@ -251,6 +262,7 @@
             Fetch my recap
         </button>
     </form>
+    {% endif %}
 </section>
 {% endif %}
 

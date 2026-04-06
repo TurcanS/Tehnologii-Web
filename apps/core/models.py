@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
@@ -28,6 +30,7 @@ class SpotifyRecapData(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="recap_data")
     data = models.JSONField(default=dict)
     fetched_at = models.DateTimeField(null=True, blank=True)
+    share_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
 
     def __str__(self):
         return f"Recap for {self.user.email}"

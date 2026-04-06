@@ -5,7 +5,7 @@ from datetime import timedelta
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from . import spotify
@@ -150,7 +150,9 @@ def spotify_disconnect(request):
 @login_required
 def links_page(request):
     conn, _ = SpotifyConnection.objects.get_or_create(user=request.user)
-    return render(request, "core/links.html", {"spotify": conn})
+    cache, _ = SpotifyRecapData.objects.get_or_create(user=request.user)
+    recap_share_url = request.build_absolute_uri(f"/recap/{cache.share_token}/")
+    return render(request, "core/links.html", {"spotify": conn, "recap_share_url": recap_share_url})
 
 
 @login_required
@@ -217,3 +219,23 @@ def usage_page(request):
 @login_required
 def settings_page(request):
     return render(request, "core/settings.html")
+
+
+def public_recap_page(request, token):
+    cache = get_object_or_404(SpotifyRecapData, share_token=token)
+    owner = cache.user
+
+    data = cache.data if cache.data else None
+    fetched_at = cache.fetched_at
+
+    score = data.get("obscurity_score", 0) if data else 0
+    gauge_offset = round(628 - (628 * score / 100))
+
+    return render(request, "core/recap.html", {
+        "data": data,
+        "data_json": json.dumps(data) if data else "null",
+        "fetched_at": fetched_at,
+        "gauge_offset": gauge_offset,
+        "is_public": True,
+        "owner_name": owner.first_name or owner.username,
+    })

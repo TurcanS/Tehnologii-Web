@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: spotify-app  # <--- Important: Matches Caddyfile
+    restart: unless-stopped
+    command: bash -c "python manage.py collectstatic --noinput && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    volumes:
+      - .:/app
+      - /home/fly/TWEB/Tehnologii-Web/staticfiles:/app/staticfiles
+    env_file:
+      - .env
+    expose:
+      - 8000
+    networks:
+      - web_network
+
+# Remove the nginx service block entirely from this file
+
+networks:
+  web_network:
+    external: true

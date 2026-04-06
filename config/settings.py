@@ -30,8 +30,8 @@ SECRET_KEY = "django-insecure-wck9m96v-!_+8x5tvwnn(2$kpt^za4f@r$+%9el-)6d5d#r9#o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['tweb.thetanide.com']
+CSRF_TRUSTED_ORIGINS = ['https://tweb.thetanide.com']
 
 # Application definition
 
@@ -121,6 +121,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
